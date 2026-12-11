@@ -14,10 +14,10 @@
     <p class="muted">A place for conversations, communities and everything between.</p>
     <div class="auth-tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="register">Create account</button></div>
     <form id="authForm">
-      <label id="displayWrap" class="hidden">Display name<input name="displayName" maxlength="40" placeholder="How people see you"></label>
+      <label id="displayWrap" class="hidden">Display name<input name="displayName" maxlength="50" placeholder="How people see you"></label>
       <label>Username or email<input name="identity" id="identity" autocomplete="username" placeholder="Username or email" required></label>
       <label id="emailWrap" class="hidden">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-      <label id="usernameWrap" class="hidden">Username<input name="username" autocomplete="username" placeholder="Choose a username"></label>
+      <label id="usernameWrap" class="hidden">Username<input name="username" maxlength="50" autocomplete="username" placeholder="Choose a username"></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="At least 10 characters" required></label>
       <button class="primary wide" type="submit" id="authSubmit">Sign in</button>
     </form>
@@ -59,7 +59,7 @@
     <section id="settingsView" class="view hidden settings-view">
       <span class="eyebrow">PREFERENCES</span><h1>Settings</h1>
       <div class="settings-layout"><nav class="settings-nav"><button class="selected">My account</button><button>Privacy & safety</button><button>Notifications</button><button>Appearance</button></nav>
-      <div class="settings-panel"><h2>My account</h2><label>Display name<input id="settingDisplay" maxlength="40"></label><label>Username<input id="settingUsername" disabled></label><p class="muted tiny">Email and password changes should be managed securely. Passwords are never shown here.</p><button class="primary" id="saveProfile">Save changes</button></div></div>
+      <div class="settings-panel"><h2>My account</h2><label>Display name<input id="settingDisplay" maxlength="50"></label><label>Username<input id="settingUsername" disabled></label><p class="muted tiny">Email and password changes should be managed securely. Passwords are never shown here.</p><button class="primary" id="saveProfile">Save changes</button></div></div>
     </section>
     <section id="ownerView" class="view hidden owner-view">
       <div class="owner-heading"><div><span class="eyebrow">RESTRICTED ACCESS</span><h1>Owner Panel</h1><p class="muted">Platform controls · actions are recorded in the audit log.</p></div><span class="owner-pill">◆ OWNER</span></div>

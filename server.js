@@ -181,12 +181,12 @@ app.get("/auth/microsoft/callback",passport.authenticate("microsoft",{failureRed
 app.post("/api/register",authLimit,async(req,res,next)=>{
   try {
     const {username,email,password,displayName}=req.body;
-    if(!/^[a-zA-Z0-9_]{3,24}$/.test(username||"")) return res.status(400).json({error:"Username must be 3–24 letters, numbers or underscores."});
+    if(!/^[a-zA-Z0-9_]{3,50}$/.test(username||"")) return res.status(400).json({error:"Username must be 3–50 letters, numbers or underscores."});
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email||"")) return res.status(400).json({error:"Enter a valid email."});
     if(typeof password!=="string"||password.length<10) return res.status(400).json({error:"Password must be at least 10 characters."});
     const hash=await bcrypt.hash(password,12);
     const r=await pool.query("INSERT INTO users(username,email,password_hash,display_name) VALUES($1,$2,$3,$4) RETURNING *",
-      [username.toLowerCase(),email.toLowerCase(),hash,(displayName||username).slice(0,40)]);
+      [username.toLowerCase(),email.toLowerCase(),hash,(displayName||username).slice(0,50)]);
     await ensureOwner(); req.session.userId=r.rows[0].id; res.json({user:safeUser(r.rows[0])});
   } catch(e){ if(e.code==="23505") return res.status(409).json({error:"That username or email is already registered."}); next(e); }
 });
@@ -211,7 +211,7 @@ app.get("/api/me",async(req,res,next)=>{
 app.patch("/api/profile",requireAuth,async(req,res,next)=>{
   try {
     const {displayName,about}=req.body;
-    await pool.query("UPDATE users SET display_name=$1 WHERE id=$2",[(displayName||req.user.username).slice(0,40),req.user.id]);
+    await pool.query("UPDATE users SET display_name=$1 WHERE id=$2",[(displayName||req.user.username).slice(0,50),req.user.id]);
     res.json({ok:true});
   }catch(e){next(e);}
 });
