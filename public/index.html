@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909"><title>FogChatLine — Talk without limits</title>
+<link rel="icon" type="image/webp" href="/assets/fogchatline-icon.webp">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="authView" class="auth-shell">
+  <div class="auth-card">
+    <img class="brand-mark" src="/assets/fogchatline-icon.webp" alt="FogChatLine">
+    <div class="eyebrow">YOUR PEOPLE. YOUR SPACE.</div><h1>FogChatLine</h1>
+    <p class="muted">A place for conversations, communities and everything between.</p>
+    <div class="auth-tabs"><button class="tab active" data-auth="login">Sign in</button><button class="tab" data-auth="register">Create account</button></div>
+    <form id="authForm">
+      <label id="displayWrap" class="hidden">Display name<input name="displayName" maxlength="40" placeholder="How people see you"></label>
+      <label>Username or email<input name="identity" id="identity" autocomplete="username" placeholder="Username or email" required></label>
+      <label id="emailWrap" class="hidden">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label id="usernameWrap" class="hidden">Username<input name="username" autocomplete="username" placeholder="Choose a username"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="At least 10 characters" required></label>
+      <button class="primary wide" type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <div class="or"><span></span>or continue with<span></span></div>
+    <div class="oauth"><a href="/auth/google" class="oauth-btn">Google</a><a href="/auth/microsoft" class="oauth-btn">Microsoft</a></div>
+    <p class="tiny muted">No phone number required. By continuing, you agree to use FogChatLine respectfully.</p>
+    <div id="authError" class="error"></div>
+  </div>
+</div>
+<div id="appView" class="app hidden">
+  <aside class="rail">
+    <div class="rail-logo"><img src="/assets/fogchatline-icon.webp" alt="F"></div>
+    <button class="rail-btn selected" title="Home" data-view="home">⌂</button>
+    <button class="rail-btn" title="Direct messages" data-view="dms">✉</button>
+    <div class="rail-divider"></div><div id="serverRail"></div>
+    <button class="rail-btn add" id="newServer" title="Create a server">＋</button>
+    <div class="rail-spacer"></div><button class="rail-btn" data-view="settings" title="Settings">⚙</button>
+  </aside>
+  <aside class="sidebar">
+    <div class="side-head"><div><span class="eyebrow">FOGLINE NETWORK</span><h2>Messages</h2></div><button class="icon-btn" id="quickCreate">＋</button></div>
+    <div class="search-wrap"><span>⌕</span><input id="quickSearch" placeholder="Find a person · type @username"></div>
+    <div class="side-label">YOUR WORKSPACE</div><div id="serverList" class="server-list"></div>
+    <div class="side-label">DIRECT MESSAGES</div><div class="dm-hint">Search a username above to start a chat.</div>
+    <div class="profile-chip"><div class="avatar" id="myAvatar">F</div><div class="profile-meta"><b id="myName">Member</b><small id="myHandle">@member</small></div><button id="logout" class="icon-btn" title="Sign out">↗</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="live-dot"></span><span id="crumb">HOME</span></div><div class="top-actions"><button class="icon-btn" id="profileButton">Profile</button><button class="icon-btn" id="settingsButton">⚙</button></div></header>
+    <section id="homeView" class="view welcome">
+      <div class="welcome-glow"></div><span class="eyebrow">WELCOME TO YOUR SPACE</span><h1>Good conversations<br><span>start here.</span></h1>
+      <p class="muted">Create a server, gather your people, and make a space that feels like yours.</p>
+      <div class="welcome-actions"><button class="primary" id="createFirst">＋ Create a server</button><button class="secondary" id="exploreButton">Explore your workspace</button></div>
+      <div class="feature-grid"><article><div class="feature-icon">◉</div><h3>Communities</h3><p>Organize conversations into servers and channels.</p></article><article><div class="feature-icon">✉</div><h3>Direct messages</h3><p>Keep one-to-one conversations close.</p></article><article><div class="feature-icon">♧</div><h3>Your identity</h3><p>Profiles, staff roles and collectible badges.</p></article></div>
+    </section>
+    <section id="chatView" class="view hidden">
+      <div class="chat-head"><div><span class="eyebrow" id="chatServerName">SERVER</span><h2 id="chatChannelName"># general</h2></div><button class="secondary small" id="addChannel">＋ Channel</button></div>
+      <div id="messageList" class="message-list"><div class="empty-chat">This is the beginning of the conversation.</div></div>
+      <form id="messageForm" class="message-form"><input id="messageInput" maxlength="4000" placeholder="Message #general" autocomplete="off"><button class="primary" type="submit">Send</button></form>
+    </section>
+    <section id="settingsView" class="view hidden settings-view">
+      <span class="eyebrow">PREFERENCES</span><h1>Settings</h1>
+      <div class="settings-layout"><nav class="settings-nav"><button class="selected">My account</button><button>Privacy & safety</button><button>Notifications</button><button>Appearance</button></nav>
+      <div class="settings-panel"><h2>My account</h2><label>Display name<input id="settingDisplay" maxlength="40"></label><label>Username<input id="settingUsername" disabled></label><p class="muted tiny">Email and password changes should be managed securely. Passwords are never shown here.</p><button class="primary" id="saveProfile">Save changes</button></div></div>
+    </section>
+    <section id="ownerView" class="view hidden owner-view">
+      <div class="owner-heading"><div><span class="eyebrow">RESTRICTED ACCESS</span><h1>Owner Panel</h1><p class="muted">Platform controls · actions are recorded in the audit log.</p></div><span class="owner-pill">◆ OWNER</span></div>
+      <div class="owner-tabs"><button class="selected" data-owner-tab="accounts">Accounts</button><button data-owner-tab="servers">Servers</button><button data-owner-tab="badges">Badges</button><button data-owner-tab="audit">Audit log</button></div>
+      <div id="ownerAccounts" class="owner-section"><h2>Account management</h2><div class="owner-search"><input id="userQuery" placeholder="Enter exact username or search..."><button class="primary" id="searchUsers">Search</button></div><div id="userResults" class="result-list"></div></div>
+      <div id="ownerServers" class="owner-section hidden"><h2>Server moderation</h2><div class="owner-search"><input id="serverQuery" placeholder="Enter server name..."><button class="primary" id="searchServers">Search</button></div><div id="serverResults" class="result-list"></div></div>
+      <div id="ownerBadges" class="owner-section hidden"><h2>Badge studio</h2><form id="badgeForm" class="badge-form"><input name="name" placeholder="Badge name" required><input name="description" placeholder="Description"><label class="upload-label">Badge picture<input name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><button class="primary">Create / update badge</button></form><div id="badgeResults" class="badge-results"></div><div class="owner-search"><input id="badgeTarget" placeholder="Username to give/remove badge"><select id="badgeSelect"></select><button class="secondary" id="giveBadge">Give badge</button><button class="secondary" id="removeBadge">Remove</button></div></div>
+      <div id="ownerAudit" class="owner-section hidden"><h2>Recent actions</h2><div id="auditResults" class="result-list"></div></div>
+    </section>
+    <section id="dmsView" class="view hidden dm-view">
+      <div class="dm-head"><div><span class="eyebrow">PRIVATE CONVERSATION</span><h2 id="dmTitle">Find your people</h2><small id="dmHandle" class="muted">Search a username above to start chatting.</small></div><span class="dm-lock">PRIVATE</span></div>
+      <div id="dmMessages" class="message-list"><div class="empty-chat">Search for your friend or sibling by username to start a conversation.</div></div>
+      <form id="dmForm" class="message-form"><input id="dmInput" maxlength="4000" placeholder="Write a message..." autocomplete="off" disabled><button class="primary" type="submit" disabled id="dmSend">Send</button></form>
+    </section>
+  </main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeModal">×</button><span class="eyebrow">NEW SPACE</span><h2>Create a server</h2><form id="serverForm"><label>Server name<input name="name" required maxlength="48" placeholder="e.g. The Hangout"></label><label>Description<input name="description" maxlength="300" placeholder="What's this server about?"></label><button class="primary wide">Create server</button></form><div id="modalError" class="error"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
