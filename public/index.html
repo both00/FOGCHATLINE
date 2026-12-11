@@ -17,7 +17,7 @@
       <label id="displayWrap" class="hidden">Display name<input name="displayName" maxlength="50" placeholder="How people see you"></label>
       <label>Username or email<input name="identity" id="identity" autocomplete="username" placeholder="Username or email" required></label>
       <label id="emailWrap" class="hidden">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-      <label id="usernameWrap" class="hidden">Username<input name="username" maxlength="50" autocomplete="username" placeholder="Choose a username"></label>
+      <label id="usernameWrap" class="hidden">Username<input name="username" minlength="3" maxlength="50" autocomplete="username" placeholder="3–50 letters, numbers or underscores"></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="At least 10 characters" required></label>
       <button class="primary wide" type="submit" id="authSubmit">Sign in</button>
     </form>
